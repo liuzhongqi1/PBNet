@@ -40,9 +40,6 @@ class conv_relu(nn.Module):
         return out
 
 
-
-'''--------------------------------------------------------------------------------------------------------------------------------'''
-
 class FSL(nn.Module):
     def __init__(self, s=0.1):
         super().__init__()
@@ -62,7 +59,7 @@ class FDIT(nn.Module):
         total = size**2
         conv_shape = (total, total, 1, 1)
         self.it_weights = nn.Parameter(torch.ones(1, total, 1, 1))
-        # self.it_weights = torch.clamp(self.it_weights, min=0)    #要不要限定这一步？
+
 
         kernel = np.zeros(conv_shape, dtype='float32')
         r1 = sqrt(1.0 / size)
@@ -93,9 +90,6 @@ class FDIT(nn.Module):
         return input_shape
 
 
-
-
-'''PBNet  start'''
 class PBNet(nn.Module):
     def __init__(self,
                  en_feature_num,
